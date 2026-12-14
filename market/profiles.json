@@ -1,0 +1,190 @@
+{
+  "es_history": {
+    "region": "ES",
+    "language": "es",
+    "channel": "Hispania Cotidiana",
+    "topics": [
+      {
+        "id": "medieval",
+        "title": "Cómo se vivía en la Castilla medieval",
+        "place": "Castilla España",
+        "years": "1200-1499",
+        "queries": [
+          "vida cotidiana edad media España",
+          "medieval Castile daily life manuscript",
+          "Cantigas de Santa María"
+        ]
+      },
+      {
+        "id": "empire",
+        "title": "La vida en la España del siglo XVI",
+        "place": "España",
+        "years": "1500-1599",
+        "queries": [
+          "historia España siglo XVI Tercios",
+          "Spanish empire 16th century maps",
+          "España siglo XVI grabados"
+        ]
+      },
+      {
+        "id": "rome",
+        "title": "La vida cotidiana en Hispania romana",
+        "place": "Hispania",
+        "years": "",
+        "queries": [
+          "vida cotidiana Hispania romana",
+          "Roman Hispania archaeological artifacts",
+          "mosaicos romanos Hispania"
+        ]
+      }
+    ]
+  },
+  "mx_nostalgia": {
+    "region": "MX",
+    "language": "es",
+    "channel": "España de Antaño",
+    "topics": [
+      {
+        "id": "mexico60",
+        "title": "Así era la vida en México en los años 60",
+        "place": "Ciudad de México",
+        "years": "1960-1969",
+        "queries": [
+          "México años 60 recuerdos vida cotidiana",
+          "Mexico City 1960s archival film",
+          "Ciudad de México años sesenta fotografías"
+        ]
+      },
+      {
+        "id": "mexico1896",
+        "title": "México ante las primeras cámaras",
+        "place": "México",
+        "years": "1896-1900",
+        "queries": [
+          "México 1896 primeras películas",
+          "Mexico Lumiere 1896 film",
+          "Gabriel Veyre México"
+        ]
+      }
+    ]
+  },
+  "es_nostalgia": {
+    "region": "ES",
+    "language": "es",
+    "channel": "España de Antaño",
+    "topics": [
+      {
+        "id": "spain60",
+        "title": "La vida cotidiana en España en los años 60",
+        "place": "España",
+        "years": "1960-1969",
+        "queries": [
+          "España años 60 vida cotidiana recuerdos",
+          "Spain 1960s archival film",
+          "Madrid años sesenta fotografías"
+        ]
+      },
+      {
+        "id": "madrid1896",
+        "title": "Madrid ante las primeras cámaras de cine",
+        "place": "Madrid España",
+        "years": "1896-1900",
+        "queries": [
+          "Madrid 1896 primeras películas",
+          "Madrid 1896 Alexandre Promio Lumière film",
+          "Madrid 1896 fotografías"
+        ]
+      }
+    ]
+  },
+  "us_latino": {
+    "region": "US",
+    "language": "es",
+    "channel": "España de Antaño",
+    "topics": [
+      {
+        "id": "border",
+        "title": "Ciudades divididas por una frontera",
+        "place": "México Estados Unidos",
+        "years": "1900-1970",
+        "queries": [
+          "historia frontera México Estados Unidos ciudades",
+          "Mexicali Calexico historical footage",
+          "Mexicali Calexico historical photographs"
+        ]
+      }
+    ]
+  },
+  "en_history": {
+    "region": "GB",
+    "language": "en",
+    "channel": "Cross-market inspiration",
+    "topics": [
+      {
+        "id": "medieval_en",
+        "title": "Daily life in medieval towns",
+        "place": "Europe",
+        "years": "1200-1499",
+        "queries": [
+          "daily life medieval towns history documentary",
+          "medieval town manuscript illustration",
+          "medieval market manuscript"
+        ]
+      }
+    ]
+  },
+  "fr_history": {
+    "region": "FR",
+    "language": "fr",
+    "channel": "Cross-market inspiration",
+    "topics": [
+      {
+        "id": "paris1900",
+        "title": "Paris au début du cinéma",
+        "place": "Paris France",
+        "years": "1895-1910",
+        "queries": [
+          "Paris 1900 vie quotidienne histoire",
+          "Paris 1900 Lumière film",
+          "Paris 1900 photographies anciennes"
+        ]
+      }
+    ]
+  },
+  "de_history": {
+    "region": "DE",
+    "language": "de",
+    "channel": "Cross-market inspiration",
+    "topics": [
+      {
+        "id": "berlin1920",
+        "title": "Berlin in den 1920er Jahren",
+        "place": "Berlin Deutschland",
+        "years": "1920-1929",
+        "queries": [
+          "Berlin 1920er Alltag Geschichte",
+          "Berlin 1920s archive footage",
+          "Berlin 1920er historische Fotos"
+        ]
+      }
+    ]
+  },
+  "pt_history": {
+    "region": "BR",
+    "language": "pt",
+    "channel": "Cross-market inspiration",
+    "topics": [
+      {
+        "id": "rio1960",
+        "title": "Como era o Rio de Janeiro nos anos 60",
+        "place": "Rio de Janeiro Brasil",
+        "years": "1960-1969",
+        "queries": [
+          "Rio de Janeiro anos 60 história cotidiano",
+          "Rio de Janeiro 1960s archival film",
+          "Rio de Janeiro anos 60 fotografias"
+        ]
+      }
+    ]
+  }
+}
