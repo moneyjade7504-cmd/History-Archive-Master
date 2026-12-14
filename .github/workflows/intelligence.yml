@@ -1,0 +1,48 @@
+name: Historical intelligence dossier
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Profile ID from market/profiles.json
+        required: true
+        default: mx_nostalgia
+      topic:
+        description: Topic ID
+        required: true
+        default: mexico1896
+      offline:
+        description: Use curated records only
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  dossier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ARCHIVE_USER_AGENT: ${{ vars.ARCHIVE_USER_AGENT }}
+      CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+      PROFILE: ${{ inputs.profile }}
+      TOPIC: ${{ inputs.topic }}
+      OFFLINE: ${{ inputs.offline }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          if [ "$OFFLINE" = true ]; then
+            python intelligence.py dossier --profile "$PROFILE" --topic "$TOPIC" --out artifacts/intelligence --offline
+          else
+            test -n "$ARCHIVE_USER_AGENT" || { echo 'Set ARCHIVE_USER_AGENT'; exit 1; }
+            python intelligence.py dossier --profile "$PROFILE" --topic "$TOPIC" --out artifacts/intelligence
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-intelligence-dossier
+          path: artifacts/intelligence/
+          retention-days: 7
+          if-no-files-found: warn

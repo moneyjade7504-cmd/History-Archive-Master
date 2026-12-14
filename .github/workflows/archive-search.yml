@@ -1,0 +1,51 @@
+name: Search public historical archives
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Search topic
+        required: true
+        default: Mexico de antano
+      place:
+        description: Place
+        required: true
+        default: Mexico
+      years:
+        description: Year or range
+        required: true
+        default: '1896-1960'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ARCHIVE_USER_AGENT: ${{ vars.ARCHIVE_USER_AGENT }}
+      TOPIC: ${{ inputs.topic }}
+      PLACE: ${{ inputs.place }}
+      YEARS: ${{ inputs.years }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Configure contact and create search project
+        run: |
+          test -n "$ARCHIVE_USER_AGENT" || { echo 'Set repository variable ARCHIVE_USER_AGENT with contact details'; exit 1; }
+          python -c 'import os,pathlib; pathlib.Path("query.srt").write_text("1\n00:00:00,000 --> 00:00:05,000\n"+os.environ["TOPIC"].replace("\n"," ")+"\n", encoding="utf-8")'
+          python master.py init artifacts/search --srt query.srt --topic "$TOPIC" --place "$PLACE" --year "$YEARS"
+      - name: Query archives and preserve partial results
+        run: |
+          set +e
+          python master.py search artifacts/search --providers commons,ia,loc,commons_images,loc_documents --limit 3
+          status=$?
+          python master.py report artifacts/search || exit 1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: archive-catalog-review
+          path: artifacts/search/
+          if-no-files-found: warn

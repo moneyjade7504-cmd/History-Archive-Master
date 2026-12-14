@@ -1,0 +1,36 @@
+name: Historical market research
+on:
+  workflow_dispatch:
+    inputs:
+      profiles:
+        description: Comma separated profile IDs
+        default: es_history,mx_nostalgia,es_nostalgia,us_latino
+        required: true
+      days:
+        description: Published within days
+        default: '90'
+        required: true
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      PROFILES: ${{ inputs.profiles }}
+      DAYS: ${{ inputs.days }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python market_research.py scan --profiles "$PROFILES" --days "$DAYS" --out artifacts/market
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: market-research-only
+          path: artifacts/market/
+          retention-days: 7
+          if-no-files-found: warn

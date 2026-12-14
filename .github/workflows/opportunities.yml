@@ -1,0 +1,49 @@
+name: Historical topic opportunities
+on:
+  workflow_dispatch:
+    inputs:
+      profiles:
+        description: Comma-separated profile IDs
+        default: es_history,mx_nostalgia,es_nostalgia,us_latino
+        required: true
+      live_archives:
+        description: Search live archive catalogs
+        type: boolean
+        default: true
+      market:
+        description: Collect raw public YouTube statistics separately
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ARCHIVE_USER_AGENT: ${{ vars.ARCHIVE_USER_AGENT }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      PROFILES: ${{ inputs.profiles }}
+      LIVE: ${{ inputs.live_archives }}
+      MARKET: ${{ inputs.market }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          args=()
+          if [ "$LIVE" = true ]; then
+            test -n "$ARCHIVE_USER_AGENT" || { echo 'Set ARCHIVE_USER_AGENT'; exit 1; }
+            args+=(--archives)
+          fi
+          if [ "$MARKET" = true ]; then args+=(--market); fi
+          python intelligence.py opportunities --profiles "$PROFILES" --out artifacts/opportunities "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-opportunities
+          path: artifacts/opportunities/
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,0 +1,54 @@
+name: Download reviewed archival media
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Reviewed project directory committed under reviewed/ (must contain scenes.json and assets.json)
+        required: true
+        default: reviewed/mexico
+      ids:
+        description: Comma-separated explicitly approved asset IDs
+        required: true
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ARCHIVE_USER_AGENT: ${{ vars.ARCHIVE_USER_AGENT }}
+      PROJECT: ${{ inputs.project }}
+      IDS: ${{ inputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m pip install -r requirements.txt
+      - name: Copy reviewed manifests (not executable code or secrets)
+        run: |
+          test -n "$ARCHIVE_USER_AGENT" || exit 1
+          python - <<'PY'
+          import os,pathlib,shutil,re
+          p=pathlib.Path(os.environ['PROJECT']).resolve(); root=pathlib.Path('reviewed').resolve()
+          assert p.is_relative_to(root) and p.is_dir(), 'Use reviewed/ project'
+          assert re.fullmatch(r'[A-Za-z0-9_-]+(?:,[A-Za-z0-9_-]+)*',os.environ['IDS']), 'Invalid ids'
+          d=pathlib.Path('artifacts/acquired'); d.mkdir(parents=True)
+          for name in ('assets.json','scenes.json','claims.json','input.srt'):
+              f=p/name
+              if f.is_file(): shutil.copyfile(f,d/name)
+          assert (d/'assets.json').is_file() and (d/'scenes.json').is_file()
+          PY
+      - name: Acquire explicitly reviewed media
+        run: python master.py download artifacts/acquired --ids "$IDS"
+      - name: Create clip previews
+        if: always()
+        run: python master.py analyze artifacts/acquired --ids "$IDS" --max-clips 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-archive-media
+          path: artifacts/acquired/
+          retention-days: 7
+          if-no-files-found: warn
