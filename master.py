@@ -2,6 +2,7 @@
 """History Archive Master: review-first documentary production CLI."""
 import argparse, base64, csv, html, json, math, os, re, shutil, sqlite3, subprocess, sys
 from pathlib import Path
+from contextlib import closing
 from types import SimpleNamespace as NS
 import requests
 from PIL import Image, ImageDraw, ImageFont
@@ -144,7 +145,7 @@ def restore(args):
 
 def library(args):
     db=Path(args.db); db.parent.mkdir(parents=True,exist_ok=True)
-    with sqlite3.connect(db) as con:
+    with closing(sqlite3.connect(db)) as con, con:
         con.execute('CREATE TABLE IF NOT EXISTS media (sha256 TEXT PRIMARY KEY, title TEXT, source TEXT, path TEXT, metadata TEXT, updated TEXT)')
         if args.action=='index':
             if not args.project: raise ValueError('--project required for indexing')

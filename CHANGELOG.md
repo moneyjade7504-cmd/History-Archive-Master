@@ -1,3 +1,8 @@
+# V10.0 — GitHub Windows compatibility fix
+- Close SQLite connections explicitly after indexing and during tests to release Windows file handles.
+- Compare canonical resolved paths in the path integrity test (including Windows 8.3 path aliases).
+- Original V10 source imported and verified against release package before these changes. GitHub CI is the verification source for this patch.
+
 # V10.0
 - Archive readiness inventory, date-range checks, deduplicated catalog sample and optional live archive scan.
 - Crossref bibliographic discovery, evidence candidates with locators, Spanish editorial outline and beat-level media plan.

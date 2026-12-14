@@ -1,5 +1,6 @@
 import sys, unittest, tempfile, json
 from pathlib import Path
+from contextlib import closing
 from unittest.mock import patch
 from types import SimpleNamespace as NS
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -15,7 +16,7 @@ class MasterTests(unittest.TestCase):
     def test_local_hash(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d); f=p/'test.png'; f.write_bytes(b'fixture'); a={'id':'X','local_path':'test.png','sha256':e.digest(f)}
-            self.assertEqual(m.local(p,a),f); f.write_bytes(b'other')
+            self.assertEqual(m.local(p,a),f.resolve()); f.write_bytes(b'other')
             with self.assertRaises(ValueError): m.local(p,a)
     def test_local_escape(self):
         with tempfile.TemporaryDirectory() as d:
@@ -41,7 +42,7 @@ class MasterTests(unittest.TestCase):
             p=Path(d); f=p/'a.png'; f.write_bytes(b'x'); a={'id':'X','title':'Test','local_path':'a.png','sha256':e.digest(f)}
             e.write(p/'assets.json',[a,dict(a,id='Y')]); e.write(p/'scenes.json',[])
             db=p/'lib.db'; m.library(NS(action='index',project=p,db=db));
-            with sqlite3.connect(db) as c: self.assertEqual(c.execute('SELECT count(*) FROM media').fetchone()[0],1)
+            with closing(sqlite3.connect(db)) as c: self.assertEqual(c.execute('SELECT count(*) FROM media').fetchone()[0],1)
     def test_shot_parser(self):
         with patch.object(m.subprocess,'run',return_value=NS(stderr='pts_time:1.25 x pts_time:1.25 x pts_time:4.8')):
             self.assertEqual(m.shot_cuts('dummy',5),[0,1.25,4.8,5])
