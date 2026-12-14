@@ -1,0 +1,20 @@
+# V10.0
+- Archive readiness inventory, date-range checks, deduplicated catalog sample and optional live archive scan.
+- Crossref bibliographic discovery, evidence candidates with locators, Spanish editorial outline and beat-level media plan.
+- Real SRT handoff with review reset, HTML review and two GitHub workflows.
+- Two extra archive catalog records (Chapultepec and Puerta del Sol; modern-copy hold).
+- No live downloads or GitHub workflow execution in this environment.
+
+# V9.0.0
+- Market discovery via official YouTube Data API (key required).
+- 8 profiles and 12 topic presets, curated web leads, offline topic packs, CSV/HTML reports.
+- Two manual GitHub workflows; no automatic download of competitor media.
+- Five new offline tests; live API unverified.
+
+# V8.0.0 — Integrated GitHub-ready edition
+- Preserved V3 network adapters, approval and downloader, V2 renderer and V1 references.
+- Added Commons bitmap and LOC general catalog search; scene-specific year queries.
+- Added master CLI for explicit approval, local media import, frame sampling/scene cuts, contact sheets, optional local Ollama vision, clip suggestions, explicit visual review and claim review.
+- Added conservative derivative restoration, SQLite hash index, HTML review and Spanish claim sources, 1080p rendering option.
+- Added Windows setup/search BAT and GitHub CI, manual catalog search and reviewed downloads workflows.
+- Tested offline and actual FFmpeg synthetic integration; no real archive files downloaded. Live archive/Ollama/GitHub workflows and Windows execution not verified. No automated historical proof, actual AI restoration, Chibi generation or voice generation.

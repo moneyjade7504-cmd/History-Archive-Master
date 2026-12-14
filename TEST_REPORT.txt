@@ -1,0 +1,76 @@
+V10 TEST REPORT
+
+Offline unit tests and smoke checks:
+test_bibliography (test_intelligence.IntelligenceTests.test_bibliography) ... ok
+test_dossier_and_handoff (test_intelligence.IntelligenceTests.test_dossier_and_handoff) ... ok
+test_html_escape (test_intelligence.IntelligenceTests.test_html_escape) ... ok
+test_inventory_no_approval (test_intelligence.IntelligenceTests.test_inventory_no_approval) ... ok
+test_no_overwrite (test_intelligence.IntelligenceTests.test_no_overwrite) ... ok
+test_opportunities (test_intelligence.IntelligenceTests.test_opportunities) ... ok
+test_partial_live (test_intelligence.IntelligenceTests.test_partial_live) ... ok
+test_period (test_intelligence.IntelligenceTests.test_period) ... ok
+test_csv_injection (test_market.MarketTests.test_csv_injection) ... ok
+test_no_key (test_market.MarketTests.test_no_key) ... ok
+test_pack_offline (test_market.MarketTests.test_pack_offline) ... ok
+test_profiles (test_market.MarketTests.test_profiles) ... ok
+test_scan_sample (test_market.MarketTests.test_scan_sample) ... ok
+test_block (test_master.MasterTests.test_block) ... ok
+test_claim_gate (test_master.MasterTests.test_claim_gate) ... ok
+test_id (test_master.MasterTests.test_id) ... ok
+test_library_dedup (test_master.MasterTests.test_library_dedup) ... ok
+test_local_escape (test_master.MasterTests.test_local_escape) ... ok
+test_local_hash (test_master.MasterTests.test_local_hash) ... ok
+test_shot_parser (test_master.MasterTests.test_shot_parser) ... ok
+test_vision (test_master.MasterTests.test_vision) ... ok
+test_download (test_network.Test.test_download) ... /usr/lib/python3.13/unittest/mock.py:2247: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f95a8b053f0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/unittest/mock.py:2247: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f95a8b055d0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_download_gate (test_network.Test.test_download_gate) ... ok
+test_europeana (test_network.Test.test_europeana) ... ok
+test_ia (test_network.Test.test_ia) ... ok
+test_ia_private (test_network.Test.test_ia_private) ... ok
+test_ogg (test_network.Test.test_ogg) ... ok
+test_secret (test_network.Test.test_secret) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.537s
+
+OK
+Project created: /tmp/tmp8ba03lx8/dossier/archive_project
+/tmp/tmp8ba03lx8/dossier/archive_project/review.html
+Catalog candidates only. Use master.py approve/download after review.
+/tmp/tmp8ba03lx8/dossier/outline_es.md
+Project created: /tmp/tmp8ba03lx8/real
+/tmp/tmp8ba03lx8/real/review.html
+Real SRT project created. Claims and rights are unapproved.
+/tmp/tmp5qpd1smi/opportunities.html
+/tmp/tmpabtpwtxk/opportunities.html
+Project created: /tmp/tmpsva3uk7d/pack
+/tmp/tmpsva3uk7d/pack/review.html
+Catalog candidates only. Use master.py approve/download after review.
+2 records indexed (deduplicated by SHA-256)
+test_date (__main__.Tests.test_date) ... ok
+test_gate (__main__.Tests.test_gate) ... ok
+test_rights_block (__main__.Tests.test_rights_block) ... ok
+test_srt (__main__.Tests.test_srt) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+FFmpeg integration (synthetic media only):
+Project created: /mnt/data/v10_technical_test
+2 clips, 0 analysis errors
+Suggestions saved; no automatic approval
+/mnt/data/v10_technical_test/derivatives/TEST_VIDEO_restored.mp4
+2 records indexed (deduplicated by SHA-256)
+/mnt/data/v10_technical_test/review.html
+Rendered: /mnt/data/v10_technical_test/TECHNICAL_TEST.mp4
+INTEGRATION PASS: generated 5s labelled synthetic video, analysis, restore, catalog, report and rights gate
+
+Live APIs, GitHub Actions, Windows and historical media download are not verified.
