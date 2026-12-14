@@ -6,9 +6,22 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import market_research as m
 class MarketTests(unittest.TestCase):
  def test_profiles(self):
-  self.assertEqual(len(m.profiles()),8)
+  self.assertEqual(len(m.profiles()),9)
   for p in m.profiles().values():
    self.assertTrue(p['topics']);self.assertTrue(all(len(t['queries'])>=3 for t in p['topics']))
+ def test_global_curated_records(self):
+  from urllib.parse import urlparse
+  p=m.profiles(); rows=m.e.read(m.ROOT/'market/curated_sources.json')
+  self.assertEqual(len({a['id'] for a in rows}),len(rows))
+  for a in rows:
+   self.assertIn(a['topic_id'],{t['id'] for t in p[a['profile']]['topics']})
+   self.assertEqual(urlparse(a['source_url']).scheme,'https')
+   self.assertFalse(a.get('approved',False))
+  for profile,tid in [('es_nostalgia','madrid60'),('de_history','berlin1920'),('us_history','sf1906')]:
+   with tempfile.TemporaryDirectory() as d:
+    self.assertEqual(m.pack(NS(profile=profile,topic=tid,out=d,providers='commons',limit=1,offline=True)),0)
+    self.assertTrue(m.e.read(Path(d)/'assets.json'))
+    self.assertTrue(all(not x['approved'] for x in m.e.read(Path(d)/'assets.json')))
  def test_scan_sample(self):
   p=m.profiles()['es_history'];t=p['topics'][0]
   with patch.object(m,'yt',side_effect=[{'items':[{'id':{'videoId':'abc'}}]}, {'items':[{'id':'abc','snippet':{'title':'<test>','channelTitle':'C'},'statistics':{'viewCount':'12'}}]}]) as api:

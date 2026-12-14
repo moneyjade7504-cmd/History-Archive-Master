@@ -94,6 +94,17 @@
           "Madrid 1896 Alexandre Promio Lumière film",
           "Madrid 1896 fotografías"
         ]
+      },
+      {
+        "id": "madrid60",
+        "title": "Madrid en los años sesenta",
+        "place": "Madrid España",
+        "years": "1960-1969",
+        "queries": [
+          "Madrid años sesenta tráfico vida cotidiana",
+          "Madrid Spain 1960s street archive film",
+          "NO-DO Madrid circulación 1963"
+        ]
       }
     ]
   },
@@ -129,6 +140,17 @@
           "daily life medieval towns history documentary",
           "medieval town manuscript illustration",
           "medieval market manuscript"
+        ]
+      },
+      {
+        "id": "london1900",
+        "title": "London at the dawn of the twentieth century",
+        "place": "London England UK",
+        "years": "1895-1910",
+        "queries": [
+          "London street scenes 1901",
+          "Edwardian London early film",
+          "London 1900 archival footage"
         ]
       }
     ]
@@ -166,6 +188,28 @@
           "Berlin 1920s archive footage",
           "Berlin 1920er historische Fotos"
         ]
+      },
+      {
+        "id": "berlin1900",
+        "title": "Berlin um 1900",
+        "place": "Berlin Deutschland",
+        "years": "1895-1910",
+        "queries": [
+          "Berlin um 1900 Straßen Alltag",
+          "Berlin Germany 1900 street photographs",
+          "Unter den Linden 1900"
+        ]
+      },
+      {
+        "id": "germany50",
+        "title": "Alltag in Deutschland in den 1950er Jahren",
+        "place": "Deutschland",
+        "years": "1950-1959",
+        "queries": [
+          "Deutschland 1950er Jahre Alltag Wochenschau",
+          "Germany 1950s daily life archive footage",
+          "Bundesarchiv Wochenschau 1950er Jahre"
+        ]
       }
     ]
   },
@@ -183,6 +227,46 @@
           "Rio de Janeiro anos 60 história cotidiano",
           "Rio de Janeiro 1960s archival film",
           "Rio de Janeiro anos 60 fotografias"
+        ]
+      }
+    ]
+  },
+  "us_history": {
+    "region": "US",
+    "language": "en",
+    "channel": "Cross-market inspiration",
+    "topics": [
+      {
+        "id": "sf1906",
+        "title": "San Francisco before the 1906 earthquake",
+        "place": "San Francisco California USA",
+        "years": "1906",
+        "queries": [
+          "San Francisco Market Street 1906",
+          "A Trip down market street 1906",
+          "San Francisco 1906 Miles Brothers"
+        ]
+      },
+      {
+        "id": "ny1902",
+        "title": "New York at the dawn of the twentieth century",
+        "place": "New York USA",
+        "years": "1898-1910",
+        "queries": [
+          "New York Lower Broadway 1902",
+          "New York street scenes early film",
+          "New York City 1900 archive footage"
+        ]
+      },
+      {
+        "id": "usa50",
+        "title": "American daily life in the 1950s",
+        "place": "United States",
+        "years": "1950-1959",
+        "queries": [
+          "American daily life 1950s",
+          "Prelinger Archives 1950s home family",
+          "United States 1950s archival films"
         ]
       }
     ]

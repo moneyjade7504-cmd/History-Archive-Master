@@ -1,0 +1,101 @@
+{
+  "ES": [
+    [
+      "Filmoteca Española / RTVE NO-DO",
+      "https://www.rtve.es/filmoteca/no-do/",
+      "MANUAL_LICENSE"
+    ],
+    [
+      "PARES",
+      "https://pares.cultura.gob.es/",
+      "MANUAL_CATALOG"
+    ],
+    [
+      "Biblioteca Nacional de España",
+      "https://www.bne.es/",
+      "MANUAL_CATALOG"
+    ]
+  ],
+  "DE": [
+    [
+      "Bundesarchiv film collection",
+      "https://www.bundesarchiv.de/en/research-our-records/research-by-media-type/films/",
+      "MANUAL_LICENSE"
+    ],
+    [
+      "Bundesarchiv Weimar films",
+      "https://weimar.bundesarchiv.de/WEIMAR/DE/Navigation/Bereiche/Finden/Filme/filme.html",
+      "MANUAL_LICENSE"
+    ],
+    [
+      "Deutsche Kinemathek",
+      "https://www.deutsche-kinemathek.de/",
+      "MANUAL_LICENSE"
+    ],
+    [
+      "filmportal.de",
+      "https://www.filmportal.de/",
+      "MANUAL_CATALOG"
+    ]
+  ],
+  "US": [
+    [
+      "Library of Congress films",
+      "https://www.loc.gov/film-and-videos/",
+      "API_EXISTING_OPTIONAL"
+    ],
+    [
+      "NARA moving images",
+      "https://www.archives.gov/research/motion-pictures",
+      "MANUAL_CATALOG"
+    ],
+    [
+      "Prelinger Archives",
+      "https://archive.org/details/prelinger",
+      "API_EXISTING_IA"
+    ]
+  ],
+  "FR": [
+    [
+      "Library of Congress Paris exposition films",
+      "https://www.loc.gov/item/00694272/",
+      "MANUAL_CATALOG"
+    ]
+  ],
+  "GB": [
+    [
+      "BFI Player",
+      "https://player.bfi.org.uk/",
+      "MANUAL_LICENSE"
+    ]
+  ],
+  "MX": [
+    [
+      "Filmoteca UNAM",
+      "https://www.filmoteca.unam.mx/",
+      "MANUAL_LICENSE"
+    ],
+    [
+      "Mediateca INAH",
+      "https://mediateca.inah.gob.mx/",
+      "MANUAL_CATALOG"
+    ]
+  ],
+  "GLOBAL": [
+    [
+      "Wikimedia Commons",
+      "https://commons.wikimedia.org/",
+      "API_EXISTING"
+    ],
+    [
+      "Internet Archive",
+      "https://archive.org/",
+      "API_EXISTING"
+    ],
+    [
+      "Europeana",
+      "https://www.europeana.eu/",
+      "API_KEY_REQUIRED"
+    ]
+  ]
+}

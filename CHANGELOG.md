@@ -1,3 +1,7 @@
+# V10.2 — Global archive expansion
+- Adds US history market profile, Spain/Germany/UK topics and 12 reviewed catalog leads across Spain, Germany, USA, France and UK. Review is catalog-level only; no media approval or download.
+- Adds country archive directory and offline research pack checks. No new national archive API adapter claimed.
+
 # V10.1 — Live archive search diagnostics
 - First live search returned zero candidates; LOC returned HTTP 503/525. Broadens successful empty queries using place and individual years, keeps all catalog candidates unapproved, and logs per-provider outcomes.
 - Empty searches return a distinct nonzero code; provider failures remain visible. Default search workflow uses Commons and Internet Archive; LOC adapters remain available as optional inputs.
