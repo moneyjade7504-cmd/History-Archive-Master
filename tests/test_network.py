@@ -26,4 +26,35 @@ class Test(unittest.TestCase):
         a={'id':'X','rights_status':'APPROVED','approved':True,'source_url':'https://example.org','rights_evidence':'https://example.org','license':'CC0','review_note':'review','creator':'A','kind':'video','media_url':'https://example.org/a.mp4'}
         with tempfile.TemporaryDirectory() as d,patch.object(n,'get',return_value=Response()),patch.object(n.e,'probe',return_value={'streams':[{'codec_type':'video'}],'format':{'duration':'1'}}):
             n.acquire(Path(d),a); self.assertEqual((Path(d)/a['local_path']).read_bytes(),b'test'); self.assertEqual(len(a['sha256']),64)
+    def test_fallback_queries(self):
+        self.assertEqual(n.fallback_queries({'place':'Mexico','year':'1896-1960'}),['Mexico 1896','Mexico 1960','Mexico'])
+        self.assertEqual(n.fallback_queries({'place':'','year':'1896'}),[])
+    def test_search_broadens_and_logs(self):
+        from types import SimpleNamespace as NS
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            n.e.write(p/'assets.json',[])
+            n.e.write(p/'scenes.json',[{'id':'SC1','queries':['too specific'],'place':'Mexico','year':'1896','asset_id':''}])
+            a=n.base('X','Mock','Mexico film','https://example.org/item',kind='video',date='1896')
+            def mock(q,limit): return [a] if q=='Mexico' else []
+            with patch.dict(n.PROVIDERS,{'commons':mock}),patch.object(n.time,'sleep'):
+                self.assertEqual(n.search(NS(project=p,providers='commons',limit=3)),0)
+            report=n.e.read(p/'search_diagnostics.json')
+            self.assertEqual(report['live_records'],1)
+            self.assertEqual(report['attempts'][-1]['mode'],'broadened')
+            self.assertFalse(n.e.read(p/'assets.json')[0]['approved'])
+    def test_search_empty_and_provider_failure(self):
+        from types import SimpleNamespace as NS
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            n.e.write(p/'assets.json',[])
+            n.e.write(p/'scenes.json',[{'id':'SC1','queries':['specific'],'place':'Mexico','year':'1896','asset_id':''}])
+            def fail(q,limit): raise RuntimeError('503 unavailable')
+            with patch.dict(n.PROVIDERS,{'commons':lambda q,k:[],'loc':fail}),patch.object(n.time,'sleep'):
+                self.assertEqual(n.search(NS(project=p,providers='commons',limit=3)),3)
+                self.assertEqual(n.search(NS(project=p,providers='loc',limit=3)),2)
+            report=n.e.read(p/'search_diagnostics.json')
+            self.assertEqual(report['live_records'],0)
+            self.assertEqual(len(report['attempts']),1)
+            self.assertEqual(report['attempts'][0]['status'],'ERROR')
 if __name__=='__main__': unittest.main(verbosity=2)

@@ -1,3 +1,8 @@
+# V10.1 — Live archive search diagnostics
+- First live search returned zero candidates; LOC returned HTTP 503/525. Broadens successful empty queries using place and individual years, keeps all catalog candidates unapproved, and logs per-provider outcomes.
+- Empty searches return a distinct nonzero code; provider failures remain visible. Default search workflow uses Commons and Internet Archive; LOC adapters remain available as optional inputs.
+- Added mocked search and fallback tests. Live API success still requires a fresh manual run.
+
 # V10.0 — GitHub Windows compatibility fix
 - Close SQLite connections explicitly after indexing and during tests to release Windows file handles.
 - Compare canonical resolved paths in the path integrity test (including Windows 8.3 path aliases).

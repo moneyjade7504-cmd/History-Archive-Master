@@ -14,6 +14,10 @@ on:
         description: Year or range
         required: true
         default: '1896-1960'
+      providers:
+        description: Comma-separated archive adapters
+        required: true
+        default: commons,ia,commons_images
 permissions:
   contents: read
 jobs:
@@ -25,6 +29,7 @@ jobs:
       TOPIC: ${{ inputs.topic }}
       PLACE: ${{ inputs.place }}
       YEARS: ${{ inputs.years }}
+      PROVIDERS: ${{ inputs.providers }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,9 +44,13 @@ jobs:
       - name: Query archives and preserve partial results
         run: |
           set +e
-          python master.py search artifacts/search --providers commons,ia,loc,commons_images,loc_documents --limit 3
+          python master.py search artifacts/search --providers "$PROVIDERS" --limit 3
           status=$?
           python master.py report artifacts/search || exit 1
+          if [ -f artifacts/search/search_diagnostics.json ]; then
+            cat artifacts/search/search_diagnostics.json
+            python -c 'import json; d=json.load(open("artifacts/search/search_diagnostics.json",encoding="utf-8")); print("### Archive search: " + d["status"] + "\n\nLive records: " + str(d["live_records"]) + " | API errors: " + str(d["errors"]) + "\n\nCatalog candidates only; review date, relevance and rights.")' >> "$GITHUB_STEP_SUMMARY"
+          fi
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()

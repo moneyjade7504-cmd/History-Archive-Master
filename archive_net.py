@@ -44,7 +44,8 @@ def ia(query,limit):
     # Query search results, then each item's file manifest. No assumption of rights.
     q='mediatype:movies AND ('+re.sub(r'[^\w\s-]',' ',query)+')'
     data=fetch('https://archive.org/advancedsearch.php',{'q':q,'fl[]':['identifier'],'rows':limit,'page':1,'output':'json'})
-    for doc in data.get('response',{}).get('docs',[]):
+    if 'error' in data or not isinstance(data.get('response'),dict) or not isinstance(data['response'].get('docs'),list): raise RuntimeError('Internet Archive returned an invalid search response')
+    for doc in data['response']['docs']:
         ident=doc.get('identifier','')
         if not ident: continue
         d=fetch('https://archive.org/metadata/'+quote(ident,safe='')); m=d.get('metadata',{}); page='https://archive.org/details/'+quote(ident,safe='')
@@ -103,24 +104,55 @@ def doctor(args):
     results['ffmpeg']=bool(shutil.which('ffmpeg')); results['ffprobe']=bool(shutil.which('ffprobe'))
     print(json.dumps(results,indent=2)); return 0 if any(results[n]['ok'] for n in checks) else 2
 
+def fallback_queries(scene):
+    """Broaden only after no catalog results; dates remain review criteria, not proof."""
+    place=e.clean(scene.get('place',''))
+    if not place: return []
+    place=' '.join(place.split()[:5])
+    ys=list(dict.fromkeys(re.findall(r'\b(?:1[0-9]{3}|20[0-9]{2})\b',str(scene.get('year','')))))
+    return list(dict.fromkeys([f'{place} {y}' for y in ys[:2]]+[place]))
+
 def search(args):
-    p,scenes,assets=e.require_project(args.project); idx={a['id']:a for a in assets}; ranks={}; errors=[]; cache={}
-    names=args.providers.split(',')
+    p,scenes,assets=e.require_project(args.project); idx={a['id']:a for a in assets}; ranks={}; errors=[]; cache={}; diagnostics=[]
+    names=list(dict.fromkeys(args.providers.split(',')))
     if not all(n in PROVIDERS for n in names): raise ValueError('Unknown provider')
+    def query(n,q,mode):
+        k=(n,q)
+        if k not in cache:
+            rows=[]; error=None
+            try:
+                for a in PROVIDERS[n](q,args.limit): rows.append(a)
+            except Exception as ex:
+                error=safe_error(ex); errors.append({'provider':n,'query':q,'error':error})
+            cache[k]=(rows,error)
+            diagnostics.append(dict(provider=n,query=q,mode=mode,count=len(rows),status='PARTIAL_ERROR' if rows and error else 'ERROR' if error else 'RESULTS' if rows else 'EMPTY',error=error))
+            time.sleep(.35)
+        return cache[k]
+    live_ids=set()
     for s in scenes:
         found=set()
-        for q in s['queries']:
-            for n in names:
-                k=(n,q)
-                if k not in cache:
-                    cache[k]=[]
-                    try:
-                        for a in PROVIDERS[n](q,args.limit): cache[k].append(a)
-                    except Exception as ex: errors.append({'provider':n,'query':q,'error':safe_error(ex)})
-                    time.sleep(.35)
-                for a in cache[k]: idx.setdefault(a['id'],a); found.add(a['id'])
+        for n in names:
+            provider_found=set(); successful=False
+            for q in dict.fromkeys(s['queries']):
+                rows,error=query(n,q,'original')
+                successful|=error is None
+                for a in rows:
+                    idx.setdefault(a['id'],a); provider_found.add(a['id'])
+            # Do not increase traffic to a failing provider. Broaden a successful empty query.
+            if not provider_found and successful and n in ('commons','ia','commons_images','europeana'):
+                for q in fallback_queries(s):
+                    rows,error=query(n,q,'broadened')
+                    for a in rows:
+                        idx.setdefault(a['id'],a); provider_found.add(a['id'])
+                    if provider_found or error: break
+            found.update(provider_found)
+        live_ids.update(found)
         ranks[s['id']]=sorted([{'asset_id':i,'score':e.score(s,idx[i])} for i in found],key=lambda x:(-x['score'],x['asset_id']))[:20]
-    e.write(p/'assets.json',list(idx.values())); e.write(p/'candidates.json',ranks); e.write(p/'search_errors.json',errors); e.export(p,scenes,list(idx.values())); print(f'{len(idx)} records; {len(errors)} errors; review before download/render.'); return 2 if errors else 0
+    e.write(p/'assets.json',list(idx.values())); e.write(p/'candidates.json',ranks); e.write(p/'search_errors.json',errors)
+    e.write(p/'search_diagnostics.json',dict(live_records=len(live_ids),stored_records=len(idx),errors=len(errors),status='PARTIAL' if live_ids and errors else 'RESULTS' if live_ids else 'NO_RESULTS',attempts=diagnostics,notice='Catalog metadata only. Broadened results may be outside the requested period. Review rights and relevance before use.'))
+    e.export(p,scenes,list(idx.values()))
+    print(f'{len(live_ids)} live records; {len(idx)} stored records; {len(errors)} errors; review before download/render.')
+    return 2 if errors else 3 if not live_ids else 0
 
 def approved_for_download(a):
     if a.get('rights_status')!='APPROVED' or a.get('approved') is not True or not all(a.get(k) for k in ('source_url','rights_evidence','license','review_note','creator')): raise ValueError('Explicit rights approval and evidence required')
