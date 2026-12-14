@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+projects/
+library/
+artifacts/
+*.part
+*.resume.json
+*.sqlite3
+*.mp4
+*.webm
+*.ogv
+*.wav
+*.mp3
